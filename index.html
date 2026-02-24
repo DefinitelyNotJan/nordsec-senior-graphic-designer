@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Lönnqvist · Senior Graphic Designer · Nord Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #090b10;
+    --blue: #3e5fff;
+    --blue-dim: rgba(62,95,255,0.5);
+    --blue-muted: rgba(62,95,255,0.22);
+    --white: #ffffff;
+    --dim: rgba(255,255,255,0.48);
+    --muted: rgba(255,255,255,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+#scroll-spacer { height: 1400vh; }
+#webgl { position: fixed; inset: 0; z-index: 1; }
+
+.cursor {
+    position: fixed; width: 16px; height: 16px;
+    border: 1px solid var(--blue); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .2s, height .2s;
+    box-shadow: 0 0 8px var(--blue-dim);
+}
+.cursor.hover { width: 44px; height: 44px; }
+.cursor-dot {
+    position: fixed; width: 3px; height: 3px;
+    background: var(--blue); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+}
+
+#loader {
+    position: fixed; inset: 0; background: var(--bg); z-index: 1000;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 28px;
+    transition: opacity .8s, visibility .8s;
+}
+#loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.45em;
+    text-transform: uppercase; color: var(--muted);
+    animation: lp 1.6s ease-in-out infinite;
+}
+.loader-text b { color: var(--blue); }
+.loader-bar { width: 80px; height: 1px; background: rgba(255,255,255,0.08); }
+.loader-fill { height: 100%; width: 0%; background: var(--blue); box-shadow: 0 0 8px var(--blue); animation: lf 2s ease-in-out forwards; }
+@keyframes lp { 0%,100%{opacity:1} 50%{opacity:.2} }
+@keyframes lf { to{width:100%} }
+
+nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 26px 5vw; display: flex;
+    justify-content: space-between; align-items: center; z-index: 100;
+}
+.nav-id {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--muted);
+}
+.nav-id b { color: var(--blue); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color .2s; cursor: none;
+}
+.nav-links a:hover { color: var(--white); }
+
+.progress-bar {
+    position: fixed; top: 0; left: 0; height: 1px;
+    background: var(--blue); z-index: 101; width: 0%;
+    box-shadow: 0 0 6px var(--blue);
+}
+
+.zone {
+    position: fixed; z-index: 50;
+    pointer-events: none; opacity: 0;
+    transition: opacity .6s ease, transform .6s cubic-bezier(.16,1,.3,1);
+}
+.zone.active { opacity: 1; pointer-events: auto; }
+
+/* Hero */
+.zone-hero { bottom: 9vh; left: 5vw; right: 5vw; transform: translateY(20px); }
+.zone-hero.active { transform: translateY(0); }
+
+.hero-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 16px;
+}
+.hero-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(66px, 10vw, 144px); font-weight: 800;
+    line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase;
+}
+.hero-name .out {
+    -webkit-text-stroke: 1.5px var(--white);
+    -webkit-text-fill-color: transparent;
+}
+.hero-body {
+    margin-top: 20px; font-size: 14px; font-weight: 300;
+    color: var(--dim); line-height: 1.65; max-width: 440px;
+}
+.hero-body strong { color: var(--white); font-weight: 400; }
+
+/* Content zones */
+.zone-c { bottom: 9vh; left: 5vw; max-width: 540px; transform: translateY(20px); }
+.zone-c.active { transform: translateY(0); }
+
+.zn {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+}
+.zn::after { content:''; width:20px; height:1px; background:var(--blue); box-shadow: 0 0 4px var(--blue); }
+.zt {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(46px, 6.5vw, 84px); font-weight: 800;
+    line-height: 0.9; letter-spacing: -0.025em; text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.zd {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
+}
+.zp {
+    font-size: 14px; font-weight: 300;
+    color: var(--dim); line-height: 1.85; max-width: 480px;
+}
+.zp .h { color: var(--white); font-weight: 400; }
+.zp .b { color: var(--blue); font-weight: 400; }
+
+/* CTA */
+.zone-cta {
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%) translateY(20px);
+    text-align: center; max-width: 700px;
+}
+.zone-cta.active { transform: translate(-50%,-50%) translateY(0); }
+.cta-t {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(50px, 8vw, 108px); font-weight: 800;
+    line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase;
+    margin-bottom: 22px;
+}
+.cta-t .b { color: var(--blue); }
+.cta-t .o { -webkit-text-stroke: 1.5px var(--white); -webkit-text-fill-color: transparent; }
+.cta-sub { font-size: 14px; font-weight: 300; color: var(--dim); line-height: 1.7; margin-bottom: 40px; }
+.btns { display: flex; gap: 12px; justify-content: center; }
+.btn {
+    padding: 14px 32px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 6px; transition: all .2s; cursor: none;
+}
+.btn-p { background: var(--blue); color: #fff; border: 1px solid var(--blue); }
+.btn-p:hover { box-shadow: 0 0 32px var(--blue-dim); transform: translateY(-2px); }
+.btn-s { background: transparent; color: var(--dim); border: 1px solid rgba(255,255,255,.1); }
+.btn-s:hover { border-color: rgba(255,255,255,.4); color: var(--white); }
+
+.zone-counter {
+    position: fixed; right: 5vw; bottom: 32px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--muted); z-index: 100;
+}
+.zone-counter .n { color: var(--blue); margin-right: 8px; }
+
+.scroll-hint {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 9px; font-weight: 500; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--muted);
+    z-index: 100; opacity: 1; transition: opacity .4s;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.scroll-hint.gone { opacity: 0; }
+.scroll-line {
+    width: 1px; height: 24px;
+    background: linear-gradient(to bottom, var(--blue), transparent);
+    animation: sp 2s infinite;
+}
+@keyframes sp { 0%,100%{opacity:.3;transform:scaleY(.5)} 50%{opacity:1;transform:scaleY(1)} }
+
+@media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor, .cursor-dot { display: none; }
+    nav { padding: 20px 5vw; }
+    .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-text"><b>NORD</b> SECURITY</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<canvas id="webgl"></canvas>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+    <div class="nav-id"><b>Nord</b> Security</div>
+    <div class="nav-links">
+        <a href="#" onclick="scrollToZone(0);return false;">Start</a>
+        <a href="#" onclick="scrollToZone(1);return false;">Work</a>
+        <a href="#" onclick="scrollToZone(7);return false;">Contact</a>
+    </div>
+</nav>
+
+<!-- Zone 0: Hero -->
+<div class="zone zone-hero active" data-zone="0">
+    <p class="hero-label">Senior Graphic Designer</p>
+    <h1 class="hero-name">JAN<br><span class="out">LÖNNQVIST</span></h1>
+    <p class="hero-body">A decade building <strong>brand systems, digital campaigns and visual identities</strong> at global scale. Creative production that moves fast and looks sharp. Ready for Nord.</p>
+</div>
+
+<!-- Zone 1: GLS -->
+<div class="zone zone-c" data-zone="1">
+    <p class="zn">01</p>
+    <div class="zd">2024 - Present</div>
+    <h2 class="zt">GLS Group</h2>
+    <p class="zp">Group Graphic Designer, <span class="h">creative lead across 40+ countries</span>. Campaigns across digital, social, print and expo. Evolved the visual brand system and built <span class="b">AI-integrated production tooling</span> from the ground up. Brand decisions at continental scale, delivered on time, every time.</p>
+</div>
+
+<!-- Zone 2: Rituals -->
+<div class="zone zone-c" data-zone="2">
+    <p class="zn">02</p>
+    <div class="zd">Sep 2022 - Feb 2024</div>
+    <h2 class="zt">Rituals</h2>
+    <p class="zp">Visual Specialist on a global lifestyle brand. Led creative for <span class="h">Hammam and Legend of the Dragon</span> seasonal campaigns: brand book in practice, consumer-facing artwork, POS, packaging, in-store rollout across European markets. <span class="b">Concept to consumer on a seasonal cadence</span>, every touchpoint covered.</p>
+</div>
+
+<!-- Zone 3: DHL + HelloFresh -->
+<div class="zone zone-c" data-zone="3">
+    <p class="zn">03</p>
+    <div class="zd">2022 - 2024</div>
+    <h2 class="zt">DHL &amp;<br>HelloFresh</h2>
+    <p class="zp">Senior Graphic Designer for DHL, <span class="h">12+ markets, 26 locations</span>, art direction to print-ready delivery. At HelloFresh: Creative / DTP, <span class="b">led a team of three</span> across Benelux and France. High-volume digital and print delivery at pace. Exactly the multi-market, cross-channel discipline this role demands.</p>
+</div>
+
+<!-- Zone 4: Helsinki -->
+<div class="zone zone-c" data-zone="4">
+    <p class="zn">04</p>
+    <div class="zd">2013 - 2020</div>
+    <h2 class="zt">Helsinki<br>Agency Roots</h2>
+    <p class="zp"><span class="h">Art Director at Valve Helsinki</span>, concept to delivery. IKEA Group: DTP and photography. Six years across Helsinki agencies in <span class="b">brand identity, digital campaigns, motion and offset production</span>. Every format. Every deadline. Every time.</p>
+</div>
+
+<!-- Zone 5: The Nord Fit -->
+<div class="zone zone-c" data-zone="5">
+    <p class="zn">05</p>
+    <h2 class="zt">Design<br>That Matters</h2>
+    <p class="zp">Nord Security operates in the category that defines the next decade of digital life. <span class="h">Privacy and security are not just products, they are a design language.</span> Building visuals for a brand people genuinely trust is a different kind of brief. <span class="b">That's the kind of work I want to be doing.</span></p>
+</div>
+
+<!-- Zone 6: Toolkit -->
+<div class="zone zone-c" data-zone="6">
+    <p class="zn">06</p>
+    <h2 class="zt">What I<br>Work In</h2>
+    <p class="zp">Full <span class="h">Adobe Creative Suite</span>: Illustrator, Photoshop, InDesign, After Effects. <span class="b">Motion graphics and animation</span>. Figma, AI-integrated production workflows. Experience in design system architecture and brand book development. <span class="h">Finnish and English</span>. Open to Vilnius or Kaunas.</p>
+</div>
+
+<!-- Zone 7: CTA -->
+<div class="zone zone-cta" data-zone="7">
+    <h2 class="cta-t">DESIGN FOR<br><span class="b">NORD</span> <span class="o">SECURITY.</span></h2>
+    <p class="cta-sub">10+ years of brand systems, digital campaigns and creative production across global markets. Ready to build for the most trusted name in digital security.</p>
+    <div class="btns">
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn btn-p">View Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn btn-s">Get in Touch</a>
+    </div>
+</div>
+
+<div class="zone-counter"><span class="n">01</span><span id="zoneLabel">START</span></div>
+<div class="scroll-hint" id="scrollHint">Scroll<div class="scroll-line"></div></div>
+<div id="scroll-spacer"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+
+const isMobile = /Mobi|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+const cursorEl = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = innerWidth/2, mouseY = innerHeight/2, cursorX = mouseX, cursorY = mouseY;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+document.querySelectorAll('a,.btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursorEl.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursorEl.classList.remove('hover'));
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('done'), 2200);
+
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x090b10);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(48, innerWidth/innerHeight, 0.1, 500);
+camera.position.set(0, 1, 20);
+
+// Strong bloom — makes the blue shields glow
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.9, 0.6, 0.72));
+
+// Environment: dark studio, blue-tinted
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+const envMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, uniforms: {},
+    vertexShader: `varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: `
+        varying vec3 vP;
+        void main(){
+            vec3 d=normalize(vP);
+            float t=d.y*.5+.5;
+            vec3 c=mix(vec3(.006,.007,.014),vec3(.012,.015,.03),t);
+            float k=smoothstep(.80,1.,dot(d,normalize(vec3(.5,.9,-.3))));
+            float r=smoothstep(.84,1.,dot(d,normalize(vec3(-.8,.2,.7))));
+            c+=vec3(.85,.9,1.)*k*.7;
+            c+=vec3(.2,.35,1.)*r*.6;
+            gl_FragColor=vec4(c,1.);
+        }
+    `
+});
+envScene.add(new THREE.Mesh(new THREE.IcosahedronGeometry(100,4), envMat));
+const envMap = pmrem.fromScene(envScene, 0.04).texture;
+scene.environment = envMap;
+
+// Actual Nord Security logomark — official NordVPN SVG path (Wikimedia Commons)
+const nordSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 139.74 111.16"><path fill="#4580ff" d="M13.287 111.11C4.926 99.599 0 85.395 0 69.99 0 31.332 31.27.005 69.87.005c38.6 0 69.87 31.327 69.87 70.042 0 15.349-4.925 29.552-13.287 41.12L92.892 56.531l-3.264 5.498 3.264 15.234-23.08-39.517-14.203 24.111 3.322 15.406-12.084-20.675z"/></svg>`;
+
+const svgLoader = new SVGLoader();
+const nordLogoData = svgLoader.parse(nordSVG);
+
+function makeLogo(S, color, emI) {
+    const outer = new THREE.Group();
+    const inner = new THREE.Group();
+    const mat = new THREE.MeshPhysicalMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: emI,
+        metalness: 0.05,
+        roughness: 0.12,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        envMap,
+        envMapIntensity: 1.2,
+    });
+    for (const path of nordLogoData.paths) {
+        for (const shape of SVGLoader.createShapes(path)) {
+            const geo = new THREE.ExtrudeGeometry(shape, {
+                depth: 18,
+                bevelEnabled: true,
+                bevelThickness: 0.6,
+                bevelSize: 0.5,
+                bevelSegments: 4,
+            });
+            inner.add(new THREE.Mesh(geo, mat));
+        }
+    }
+    inner.scale.set(S, -S, S);
+    // Center inner so outer.position is the logo's visual center
+    const box = new THREE.Box3().setFromObject(inner);
+    const center = box.getCenter(new THREE.Vector3());
+    inner.position.sub(center);
+    outer.add(inner);
+    return outer;
+}
+
+// Hero logo — large, centered at origin
+const hero = makeLogo(0.045, 0x3e5fff, 0.35);
+hero.userData = { isHero: true };
+scene.add(hero);
+
+// Logo field — various sizes, all blue family
+const shields = [hero];
+const blueShades = [0x3e5fff, 0x2a4ae8, 0x5570ff, 0x1a35cc, 0x6680ff, 0x3e5fff];
+
+for (let i = 0; i < 24; i++) {
+    const S = 0.007 + Math.random() * 0.016;
+    const col = blueShades[i % blueShades.length];
+    const emI = 0.15 + Math.random() * 0.3;
+    const s = makeLogo(S, col, emI);
+
+    const bx = (Math.random()-0.5) * 38;
+    const by = (Math.random()-0.5) * 24;
+    const bz = (Math.random()-0.5) * 20 - 3;
+
+    s.position.set(bx, by, bz);
+    s.rotation.set(
+        Math.random()*Math.PI*2,
+        Math.random()*Math.PI*2,
+        Math.random()*Math.PI*2
+    );
+
+    s.userData = {
+        isHero: false,
+        baseX: bx, baseY: by,
+        pSpeed: (Math.random()-0.3) * 26,
+        rotX: (Math.random()-0.5) * 0.6,
+        rotY: (Math.random()-0.5) * 0.9,
+        rotZ: (Math.random()-0.5) * 0.3,
+        floatOff: Math.random()*Math.PI*2,
+        floatSpd: 0.25 + Math.random()*0.35,
+        floatAmp: 0.2 + Math.random()*0.5,
+    };
+    scene.add(s);
+    shields.push(s);
+}
+
+// Lighting
+scene.add(new THREE.AmbientLight(0x080a14, 1.5));
+const key = new THREE.DirectionalLight(0xaabbff, 1.8);
+key.position.set(5, 12, 8);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x3e5fff, 2.5);
+rim.position.set(-8, 2, -6);
+scene.add(rim);
+const fill = new THREE.DirectionalLight(0x8899ff, 0.5);
+fill.position.set(-3, -4, 10);
+scene.add(fill);
+
+// Moving blue point light to sweep across shields
+const sweep = new THREE.PointLight(0x3e5fff, 6.0, 40);
+sweep.position.set(0, 0, 8);
+scene.add(sweep);
+
+// Scroll
+let scroll = 0, targetScroll = 0;
+const zones = document.querySelectorAll('.zone');
+const zoneLabelEl = document.getElementById('zoneLabel');
+const scrollHint = document.getElementById('scrollHint');
+const progressBar = document.getElementById('progressBar');
+
+const zoneNames  = ['START','GLS GROUP','RITUALS','DHL','HELSINKI','THE FIT','TOOLKIT','CONTACT'];
+const zoneThresh = [0, 0.10, 0.20, 0.31, 0.42, 0.53, 0.64, 0.80];
+let currentZone = 0;
+
+const getScrollH = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+window.addEventListener('scroll', () => { targetScroll = scrollY / getScrollH(); }, {passive:true});
+window.scrollToZone = i => window.scrollTo({top: zoneThresh[i]*getScrollH(), behavior:'smooth'});
+
+let prev = performance.now()/1000, elapsed = 0;
+
+function animate(){
+    requestAnimationFrame(animate);
+    const now = performance.now()/1000, dt = now-prev;
+    prev = now; elapsed += dt;
+    const t = elapsed;
+
+    scroll += (targetScroll-scroll)*0.055;
+
+    if (!isMobile){
+        cursorX += (mouseX-cursorX)*.1;
+        cursorY += (mouseY-cursorY)*.1;
+        cursorEl.style.left = cursorX+'px'; cursorEl.style.top = cursorY+'px';
+        cursorDot.style.left = mouseX+'px'; cursorDot.style.top = mouseY+'px';
+    }
+
+    progressBar.style.width = (scroll*100)+'%';
+
+    let nz = 0;
+    for (let i = zoneThresh.length-1; i>=0; i--){
+        if (scroll >= zoneThresh[i]-.03){ nz=i; break; }
+    }
+    if (nz !== currentZone){ currentZone=nz; zoneLabelEl.textContent=zoneNames[currentZone]; }
+    zones.forEach((z,i) => z.classList.toggle('active', i===currentZone));
+    scrollHint.classList.toggle('gone', scroll>.03);
+    document.querySelector('.zone-counter .n').textContent = String(currentZone+1).padStart(2,'0');
+
+    // Hero shield
+    hero.rotation.y = Math.sin(t * 0.1) * 0.55 + scroll * Math.PI * 3;
+    hero.rotation.x = Math.sin(t * 0.07) * 0.16 + scroll * 0.65;
+    hero.rotation.z = Math.cos(t * 0.06) * 0.07;
+    hero.position.y += (Math.sin(t * 0.25) * 0.4 - hero.position.y) * 0.05;
+
+    // Floating shields with parallax
+    shields.forEach(s => {
+        if (s.userData.isHero) return;
+        const d = s.userData;
+        s.position.y = d.baseY - scroll * d.pSpeed;
+        s.position.y += Math.sin(t * d.floatSpd + d.floatOff) * d.floatAmp;
+        s.position.x = d.baseX + Math.sin(t * 0.10 + d.floatOff) * 0.3;
+        s.rotation.y += dt * d.rotY * 0.5;
+        s.rotation.x += dt * d.rotX * 0.4;
+        s.rotation.z += dt * d.rotZ * 0.3;
+    });
+
+    // Sweep light orbits slowly
+    sweep.position.x = Math.sin(t * 0.18) * 16;
+    sweep.position.y = Math.cos(t * 0.12) * 8;
+    sweep.position.z = 8 + Math.sin(t * 0.08) * 4;
+
+    // Camera — same orbit as Carhartt/LEGO
+    const mx = (mouseX/innerWidth-.5)*2, my = (mouseY/innerHeight-.5)*-2;
+    const angle = scroll * Math.PI * 4;
+    const radius = 18 + Math.sin(scroll * Math.PI * 3) * 4;
+    const height = Math.sin(scroll * Math.PI * 2.5) * 5 + Math.cos(scroll * Math.PI * 4) * 2.5;
+    camera.position.x = Math.sin(angle) * radius + mx * 1.5;
+    camera.position.y = height + my + 1;
+    camera.position.z = Math.cos(angle) * radius;
+    camera.lookAt(Math.sin(scroll * Math.PI * 3) * 2.5, Math.cos(scroll * Math.PI * 2) * 1.5, 0);
+    camera.rotateZ(Math.sin(scroll * Math.PI * 2.5) * 0.03);
+
+    composer.render();
+}
+animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    composer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
